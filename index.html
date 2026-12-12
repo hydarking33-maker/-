@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12030a" />
+  <title>إلى أميرتي المدللة 👑 | ١٢/١٢</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2a0818 0%, #12030a 60%, #070104 100%);
+      color: #fff; font-family: 'Tajawal', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      overflow-x: hidden; padding: 20px;
+    }
+    .envelope-screen {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(45,12,28,.9), rgba(20,5,13,.95));
+      border: 1.5px solid rgba(212,175,55,.45); border-radius: 28px;
+      padding: 45px 30px; max-width: 440px; width: 100%;
+      box-shadow: 0 25px 60px rgba(0,0,0,.75), 0 0 35px rgba(212,175,55,.15);
+    }
+    .date-badge {
+      display: inline-block; padding: 6px 18px; border-radius: 50px;
+      border: 1px solid #d4af37; color: #f5d77f; font-weight: 700;
+      letter-spacing: 2px; margin-bottom: 18px; font-size: .95rem;
+    }
+    .envelope-title { font-family: 'Amiri',serif; font-size: 2.3rem; color: #fff8e7; margin-bottom: 10px; }
+    .envelope-sub { color: #e2c2cc; font-size: 1rem; margin-bottom: 32px; line-height: 1.7; }
+    .wax-seal {
+      width: 105px; height: 105px; margin: 0 auto 18px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f7d97e, #c59624 65%, #8c640d 100%);
+      border: 3px solid #fff2c2; box-shadow: 0 0 25px rgba(212,175,55,.6);
+      color: #2b0918; font-family: 'Amiri',serif; font-size: 1.35rem;
+      font-weight: 700; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; animation: pulse 2s infinite; transition: transform .25s ease;
+    }
+    .wax-seal:hover { transform: scale(1.07); }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 20px rgba(212,175,55,.55); } 50% { box-shadow: 0 0 40px rgba(245,215,127,.95); } }
+    .card-container {
+      display: none; max-width: 540px; width: 100%;
+      background: linear-gradient(160deg, rgba(38,10,24,.94), rgba(16,4,10,.97));
+      border: 1.5px solid rgba(212,175,55,.5); border-radius: 30px;
+      padding: 36px 26px; text-align: center;
+      box-shadow: 0 30px 70px rgba(0,0,0,.85); animation: fadeInUp .9s ease forwards;
+      position: relative; z-index: 2;
+    }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    .crown { font-size: 2.3rem; margin-bottom: 6px; }
+    .main-heading {
+      font-family: 'Amiri',serif; font-size: 2.4rem;
+      background: linear-gradient(to right, #f7d97e, #fff3cc, #d4af37);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+    }
+    .song-bar {
+      margin: 18px auto 24px; padding: 14px; border-radius: 18px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(212,175,55,.3);
+    }
+    .song-info { text-align: right; margin-bottom: 12px; }
+    .song-title { font-size: .95rem; font-weight: 700; color: #f7d97e; }
+    .song-artist { font-size: .8rem; color: #d8b8c4; margin-top: 3px; }
+    .video-wrap {
+      width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+      border-radius: 14px; background: #000;
+    }
+    .video-wrap iframe {
+      width: 100%; height: 100%; border: 0; display: block;
+    }
+    .poetry-box {
+      margin: 22px 0; padding: 20px 18px;
+      border-top: 1px solid rgba(212,175,55,.4); border-bottom: 1px solid rgba(212,175,55,.4);
+      background: rgba(212,175,55,.05); font-family: 'Amiri',serif;
+      font-size: 1.45rem; line-height: 2; color: #fff5d6;
+    }
+    .love-letter { font-size: 1.05rem; line-height: 1.95; color: #f3dfe6; margin-bottom: 24px; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline {
+      background: transparent; border: 1px solid #d4af37; color: #f7d97e;
+      padding: 10px 18px; border-radius: 50px; font-family: 'Tajawal',sans-serif;
+      font-weight: 600; cursor: pointer; transition: .25s;
+    }
+    .btn-outline:hover { background: rgba(212,175,55,.18); }
+    .secret-note {
+      display: none; margin-top: 18px; padding: 15px; border-radius: 16px;
+      background: rgba(212,175,55,.12); border: 1px dashed #d4af37;
+      color: #ffe9a8; font-size: .98rem; line-height: 1.8;
+    }
+    .floating-heart {
+      position: fixed; bottom: -20px; font-size: 1.5rem; pointer-events: none;
+      animation: floatUp 3.5s ease-out forwards; z-index: 99;
+    }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(.8); opacity: 1; } 100% { transform: translateY(-100vh) scale(1.4); opacity: 0; } }
+    @media (max-width: 420px) {
+      .card-container { padding: 28px 18px; }
+      .main-heading { font-size: 2rem; }
+      .poetry-box { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="date-badge">١٢ / ١٢ ✨</div>
+    <h1 class="envelope-title">إلى أميرتي المدللة 👑</h1>
+    <p class="envelope-sub">رسالة خاصة ومفاجأة محفورة باسمك في أجمل تواريخ السنة.. اضغطي على الختم الذهبي لفتحها</p>
+    <button class="wax-seal" onclick="openCard()">افتحي<br>قلبي</button>
+  </div>
+
+  <div class="card-container" id="cardContainer">
+    <div class="crown">👑✨</div>
+    <h2 class="main-heading">معشوقتي وحبيبتي وبنتي</h2>
+    <div class="date-badge">تاريخنا المميز ١٢/١٢</div>
+    <div class="song-bar">
+      <div class="song-info">
+        <div class="song-title">🎶 شو هالحلا — الوليد الحلاني</div>
+        <div class="song-artist">مهداة لعيون أميرتي المدللة 👑💖</div>
+      </div>
+      <div class="video-wrap" id="videoWrap" aria-label="مشغل الأغنية"></div>
+    </div>
+    <div class="poetry-box">
+      وَما كُلُّ مَن يَهوى يُصيبُ بقلبِهِ<br>
+      ولكنَّ قلبي في هواكِ مُتَيَّمُ ✨<br>
+      أراكِ ابنتي، روحي، وكلَّ قصائدي<br>
+      وفيكِ جمالُ الكونِ حُسنًا يُتَرجَمُ 🌹
+    </div>
+    <p class="love-letter">
+      يا <strong>أميرتي المدللة 👑</strong> 🥰💖، في يوم مميز مثل <strong>١٢/١٢</strong>، حبيت أقولك إنك مو بس حبيبتي ومعشوقتي، إنتي بنتي المدللة وأمان أيامي وضحكتي الحلوة. جمال روحك يسبق جمال ملامحك، وطلتك دايماً تسرق قلبي وكأني أشوفك لأول مرة 💍❤️‍🔥.
+    </p>
+    <div class="actions">
+      <button class="btn-outline" onclick="toggleSecret()">رسالة سرية لكِ 💌</button>
+      <button class="btn-outline" onclick="burstHearts()">انثري الحب ✨💖</button>
+    </div>
+    <div class="secret-note" id="secretNote">
+      أوعدك أبقى لك السند والأمان طول العمر، وأحبك بكل أيامي الجاية أكثر من اليوم اللي قبله.. الله لا يحرمني منك يا أغلى ما أملك 🫶🏻👑.
+    </div>
+  </div>
+
+  <script>
+    function openCard() {
+      document.getElementById('envelopeScreen').style.display = 'none';
+      document.getElementById('cardContainer').style.display = 'block';
+
+      // يبدأ تشغيل الفيديو داخل البطاقة بعد ضغط زر فتح الظرف.
+      // قد يمنع المتصفح التشغيل التلقائي؛ عندها اضغطي زر التشغيل داخل المشغل.
+      document.getElementById('videoWrap').innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/_gc7o-L3OuM?autoplay=1&playsinline=1&rel=0" title="شو هالحلا — الوليد الحلاني" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+
+      burstHearts();
+    }
+    function toggleSecret() {
+      const note = document.getElementById('secretNote');
+      note.style.display = note.style.display === 'block' ? 'none' : 'block';
+    }
+    function burstHearts() {
+      const emojis = ['💖', '👑', '✨', '🌹', '❤️‍🔥', '🥰'];
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'floating-heart';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = Math.random() * 92 + 'vw';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3500);
+        }, i * 90);
+      }
+    }
+  </script>
+</body>
+</html>
